@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSK5 | 去医院看病 - 外国人在中国生活</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --accent: #e8f0fe;
+      --success: #0f9d58;
+      --warning: #f9ab00;
+      --danger: #d93025;
+      --text: #202124;
+      --text-light: #5f6368;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --border: #dadce0;
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a73e8, #0d47a1);
+      color: white;
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      margin-bottom: 28px;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    header .subtitle {
+      font-size: 1.05rem;
+      opacity: 0.92;
+    }
+
+    header .level-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid var(--border);
+    }
+
+    .section h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section h2 .num {
+      background: var(--primary);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Vocabulary */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .vocab-card {
+      background: var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: transform 0.15s;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .vocab-card .hanzi {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .vocab-card .pinyin {
+      color: var(--primary);
+      font-size: 0.95rem;
+      margin: 2px 0;
+    }
+
+    .vocab-card .meaning {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* Phrases */
+    .phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .phrase-item {
+      background: #f1f3f4;
+      border-radius: 10px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .phrase-item .cn {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .phrase-item .py {
+      color: var(--primary);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .phrase-item .en {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* Dialogue */
+    .dialogue {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bubble {
+      max-width: 85%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      position: relative;
+    }
+
+    .bubble.doctor {
+      background: #e8f0fe;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble.patient {
+      background: #e6f4ea;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble .role {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      opacity: 0.8;
+    }
+
+    .bubble .text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .bubble .pinyin {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+
+    /* Exercises */
+    .exercise {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .exercise h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .option {
+      display: block;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      background: var(--accent);
+    }
+
+    .option.selected {
+      border-color: var(--primary);
+      background: var(--accent);
+    }
+
+    .option.correct {
+      border-color: var(--success);
+      background: #e6f4ea;
+    }
+
+    .option.wrong {
+      border-color: var(--danger);
+      background: #fce8e6;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 10px;
+      margin-right: 8px;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn.secondary {
+      background: #5f6368;
+    }
+
+    .btn.secondary:hover {
+      background: #3c4043;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      background: #e6f4ea;
+      color: var(--success);
+    }
+
+    .feedback.wrong {
+      background: #fce8e6;
+      color: var(--danger);
+    }
+
+    /* Discussion */
+    .discussion-list {
+      list-style: none;
+      counter-reset: disc;
+    }
+
+    .discussion-list li {
+      counter-increment: disc;
+      background: #f1f3f4;
+      border-radius: 10px;
+      padding: 16px 18px 16px 50px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .discussion-list li::before {
+      content: counter(disc);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      background: var(--primary);
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Tips */
+    .tip-box {
+      background: #fff8e1;
+      border-left: 4px solid var(--warning);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 18px;
+      margin-top: 16px;
+    }
+
+    .tip-box strong {
+      color: #e37400;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-top: 32px;
+      padding: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      header { padding: 24px 20px; }
+      header h1 { font-size: 1.45rem; }
+      .section { padding: 20px; }
+      .vocab-grid { grid-template-columns: 1fr; }
+    }
+
+.lesson-home{position:fixed;top:14px;left:14px;z-index:50;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:10px;color:var(--text);background:#fff;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <a class="lesson-home" href="../index.html#yiyuan-kanbing" aria-label="返回课程选择" title="返回课程选择"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="container">
+    <header>
+      <h1>去医院看病</h1>
+      <div class="subtitle">外国人在中国生活 · 实用汉语</div>
+      <div class="level-tag">HSK 5 适用 · 第 11 课</div>
+    </header>
+
+    <!-- 1. 学习目标 -->
+    <section class="section">
+      <h2><span class="num">1</span> 学习目标</h2>
+      <ul style="padding-left: 22px; color: var(--text-light);">
+        <li>能清楚描述自己的身体不适和症状</li>
+        <li>掌握挂号、看病、取药的基本流程表达</li>
+        <li>听懂医生常见的简单询问和指示</li>
+        <li>了解中国医院的基本就医流程和注意事项</li>
+      </ul>
+    </section>
+
+    <!-- 2. 核心词汇 -->
+    <section class="section">
+      <h2><span class="num">2</span> 核心词汇</h2>
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="hanzi">挂号</div>
+          <div class="pinyin">guàhào</div>
+          <div class="meaning">register (at hospital)</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">门诊</div>
+          <div class="pinyin">ménzhěn</div>
+          <div class="meaning">outpatient department</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">急诊</div>
+          <div class="pinyin">jízhěn</div>
+          <div class="meaning">emergency department</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">症状</div>
+          <div class="pinyin">zhèngzhuàng</div>
+          <div class="meaning">symptom(s)</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">发烧</div>
+          <div class="pinyin">fāshāo</div>
+          <div class="meaning">have a fever</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">咳嗽</div>
+          <div class="pinyin">késòu</div>
+          <div class="meaning">cough</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">头痛 / 头疼</div>
+          <div class="pinyin">tóutòng / tóuténg</div>
+          <div class="meaning">headache</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">肚子疼</div>
+          <div class="pinyin">dùzi téng</div>
+          <div class="meaning">stomachache</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">过敏</div>
+          <div class="pinyin">guòmǐn</div>
+          <div class="meaning">allergy / allergic</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">处方</div>
+          <div class="pinyin">chǔfāng</div>
+          <div class="meaning">prescription</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">取药</div>
+          <div class="pinyin">qǔ yào</div>
+          <div class="meaning">collect medicine</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">医保</div>
+          <div class="pinyin">yībǎo</div>
+          <div class="meaning">medical insurance</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">自费</div>
+          <div class="pinyin">zìfèi</div>
+          <div class="meaning">self-pay / pay out of pocket</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">检查</div>
+          <div class="pinyin">jiǎnchá</div>
+          <div class="meaning">examination / check-up</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">化验</div>
+          <div class="pinyin">huàyàn</div>
+          <div class="meaning">lab test</div>
+        </div>
+        <div class="vocab-card">
+          <div class="hanzi">拍片</div>
+          <div class="pinyin">pāipiàn</div>
+          <div class="meaning">take an X-ray / scan</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 实用句子 -->
+    <section class="section">
+      <h2><span class="num">3</span> 实用句子</h2>
+      <div class="phrase-list">
+        <div class="phrase-item">
+          <div class="cn">我最近总是头痛，还有点发烧。</div>
+          <div class="py">Wǒ zuìjìn zǒng shì tóutòng, hái yǒudiǎn fāshāo.</div>
+          <div class="en">I've been having headaches lately, and I also have a slight fever.</div>
+        </div>
+        <div class="phrase-item">
+          <div class="cn">我想挂一个内科的号。</div>
+          <div class="py">Wǒ xiǎng guà yí ge nèikē de hào.</div>
+          <div class="en">I'd like to register for the internal medicine department.</div>
+        </div>
+        <div class="phrase-item">
+          <div class="cn">我对这些药过敏吗？</div>
+          <div class="py">Wǒ duì zhèxiē yào guòmǐn ma?</div>
+          <div class="en">Am I allergic to these medicines?</div>
+        </div>
+        <div class="phrase-item">
+          <div class="cn">需要做检查吗？大概要多久？</div>
+          <div class="py">Xūyào zuò jiǎnchá ma? Dàgài yào duōjiǔ?</div>
+          <div class="en">Do I need to do any tests? How long will it take approximately?</div>
+        </div>
+        <div class="phrase-item">
+          <div class="cn">我有医保，可以报销吗？</div>
+          <div class="py">Wǒ yǒu yībǎo, kěyǐ bàoxiāo ma?</div>
+          <div class="en">I have medical insurance. Can I get reimbursement?</div>
+        </div>
+        <div class="phrase-item">
+          <div class="cn">医生，这个药一天吃几次？一次几片？</div>
+          <div class="py">Yīshēng, zhège yào yì tiān chī jǐ cì? Yí cì jǐ piàn?</div>
+          <div class="en">Doctor, how many times a day should I take this medicine? How many tablets each time?</div>
+        </div>
+        <div class="phrase-item">
+          <div class="cn">请问取药处在哪里？</div>
+          <div class="py">Qǐngwèn qǔyàochù zài nǎlǐ?</div>
+          <div class="en">Excuse me, where is the pharmacy / medicine collection counter?</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 情景对话 -->
+    <section class="section">
+      <h2><span class="num">4</span> 情景对话：看医生</h2>
+      <div class="dialogue">
+        <div class="bubble doctor">
+          <div class="role">医生</div>
+          <div class="text">你好，哪里不舒服？</div>
+          <div class="pinyin">Nǐ hǎo, nǎlǐ bù shūfu?</div>
+        </div>
+        <div class="bubble patient">
+          <div class="role">患者（你）</div>
+          <div class="text">医生好。我这两天一直咳嗽，还有点低烧，昨天晚上特别难受。</div>
+          <div class="pinyin">Yīshēng hǎo. Wǒ zhè liǎng tiān yìzhí késòu, hái yǒudiǎn dīshāo, zuótiān wǎnshang tèbié nánshòu.</div>
+        </div>
+        <div class="bubble doctor">
+          <div class="role">医生</div>
+          <div class="text">咳嗽有痰吗？有没有觉得胸闷或者呼吸困难？</div>
+          <div class="pinyin">Késòu yǒu tán ma? Yǒu méiyǒu juéde xiōngmēn huòzhě hūxī kùnnán?</div>
+        </div>
+        <div class="bubble patient">
+          <div class="role">患者（你）</div>
+          <div class="text">有一点白痰。呼吸还好，就是头痛，浑身没力气。</div>
+          <div class="pinyin">Yǒu yìdiǎn báitán. Hūxī hái hǎo, jiùshì tóutòng, húnshēn méi lìqi.</div>
+        </div>
+        <div class="bubble doctor">
+          <div class="role">医生</div>
+          <div class="text">我先给你听一下肺。然后你去抽个血，再拍个胸片。</div>
+          <div class="pinyin">Wǒ xiān gěi nǐ tīng yíxià fèi. Ránhòu nǐ qù chōu ge xiě, zài pāi ge xiōngpiàn.</div>
+        </div>
+        <div class="bubble patient">
+          <div class="role">患者（你）</div>
+          <div class="text">好的。那大概什么时候能出结果？</div>
+          <div class="pinyin">Hǎo de. Nà dàgài shénme shíhou néng chū jiéguǒ?</div>
+        </div>
+        <div class="bubble doctor">
+          <div class="role">医生</div>
+          <div class="text">血常规很快，大概半小时。胸片可能要一个小时左右。你先去缴费，然后按这个单子去检查。</div>
+          <div class="pinyin">Xiě chángguī hěn kuài, dàgài bàn xiǎoshí. Xiōngpiàn kěnéng yào yí ge xiǎoshí zuǒyòu. Nǐ xiān qù jiǎofèi, ránhòu àn zhège dānzi qù jiǎnchá.</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>小提示：</strong> 在中国大部分医院，通常是「先挂号 → 看病 → 开检查单 → 缴费 → 做检查 → 再回医生那里看结果 → 开药 → 取药」。外国人如果没有医保，一般需要自费。
+      </div>
+    </section>
+
+    <!-- 5. 练习题 -->
+    <section class="section">
+      <h2><span class="num">5</span> 练习题</h2>
+
+      <!-- 选择题 1 -->
+      <div class="exercise" id="ex1">
+        <h3>1. 选择正确的词语填空</h3>
+        <p style="margin-bottom: 14px;">病人说：“我昨天开始______，今天早上量了体温，有38.5度。”</p>
+        <div class="option" onclick="selectOption(this, 'ex1', false)">A. 挂号</div>
+        <div class="option" onclick="selectOption(this, 'ex1', false)">B. 取药</div>
+        <div class="option" onclick="selectOption(this, 'ex1', true)">C. 发烧</div>
+        <div class="option" onclick="selectOption(this, 'ex1', false)">D. 过敏</div>
+        <div class="feedback" id="fb1"></div>
+      </div>
+
+      <!-- 选择题 2 -->
+      <div class="exercise" id="ex2">
+        <h3>2. 医生说：“你先去缴费，然后拿着单子去______。” 最合适的词是：</h3>
+        <div class="option" onclick="selectOption(this, 'ex2', false)">A. 挂号</div>
+        <div class="option" onclick="selectOption(this, 'ex2', true)">B. 检查</div>
+        <div class="option" onclick="selectOption(this, 'ex2', false)">C. 取药</div>
+        <div class="option" onclick="selectOption(this, 'ex2', false)">D. 自费</div>
+        <div class="feedback" id="fb2"></div>
+      </div>
+
+      <!-- 选择题 3 -->
+      <div class="exercise" id="ex3">
+        <h3>3. 下面哪句话最适合在取药时说？</h3>
+        <div class="option" onclick="selectOption(this, 'ex3', false)">A. 我想挂一个皮肤科的号。</div>
+        <div class="option" onclick="selectOption(this, 'ex3', true)">B. 请问这个药一天吃几次？</div>
+        <div class="option" onclick="selectOption(this, 'ex3', false)">C. 我最近总是失眠。</div>
+        <div class="option" onclick="selectOption(this, 'ex3', false)">D. 需要拍片吗？</div>
+        <div class="feedback" id="fb3"></div>
+      </div>
+
+      <!-- 配对题 -->
+      <div class="exercise">
+        <h3>4. 情境配对（想一想，哪句话适合哪个场景？）</h3>
+        <p style="margin-bottom: 10px; color: var(--text-light);">把左边的场景和右边最合适的话连起来（可口头练习）</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.95rem;">
+          <div style="background:#e8f0fe; padding:12px; border-radius:8px;">
+            <strong>场景</strong><br>
+            ① 刚到医院大厅<br>
+            ② 医生问你哪里不舒服<br>
+            ③ 检查完回到诊室<br>
+            ④ 在药房窗口
+          </div>
+          <div style="background:#e6f4ea; padding:12px; border-radius:8px;">
+            <strong>可能说的话</strong><br>
+            A. 我咳嗽了三天，还有点低烧。<br>
+            B. 请问内科怎么走？我想挂号。<br>
+            C. 这个药饭前吃还是饭后吃？<br>
+            D. 医生，结果出来了吗？严不严重？
+          </div>
+        </div>
+        <p style="margin-top: 12px; font-size: 0.9rem; color: var(--text-light);">参考答案：①-B　②-A　③-D　④-C</p>
+      </div>
+    </section>
+
+    <!-- 6. 口语讨论 -->
+    <section class="section">
+      <h2><span class="num">6</span> 口语讨论问题</h2>
+      <ol class="discussion-list">
+        <li>你在自己国家生病的时候，一般会先去药店买药，还是直接去医院？为什么？</li>
+        <li>如果你在中国突然生病了，但中文不是很好，你会怎么解决沟通问题？</li>
+        <li>你觉得中国医院的看病流程和你国家有什么不一样的地方？</li>
+        <li>有没有过在国外看病的有趣或麻烦的经历？可以分享一下吗？</li>
+        <li>如果朋友突然发烧很难受，你会建议他怎么做？（用今天学的词和句子）</li>
+      </ol>
+    </section>
+
+    <!-- 7. 扩展表达 -->
+    <section class="section">
+      <h2><span class="num">7</span> 扩展表达（更高一点的挑战）</h2>
+      <div class="phrase-list">
+        <div class="phrase-item">
+          <div class="cn">我可能对青霉素过敏，开药的时候请注意一下。</div>
+          <div class="py">Wǒ kěnéng duì qīngméisù guòmǐn, kāi yào de shíhou qǐng zhùyì yíxià.</div>
+          <div class="en">I might be allergic to penicillin. Please be careful when prescribing medicine.</div>
+        </div>
+        <div class="phrase-item">
+          <div class="cn">这个病严重吗？需不需要住院？</div>
+          <div class="py">Zhège bìng yánzhòng ma? Xū bù xūyào zhùyuàn?</div>
+          <div class="en">Is this illness serious? Do I need to be hospitalized?</div>
+        </div>
+        <div class="phrase-item">
+          <div class="cn">我没有中国医保，全部都是自费的。</div>
+          <div class="py">Wǒ méiyǒu Zhōngguó yībǎo, quánbù dōu shì zìfèi de.</div>
+          <div class="en">I don't have Chinese medical insurance, so everything is self-paid.</div>
+        </div>
+        <div class="phrase-item">
+          <div class="cn">能不能给我开一点效果比较温和的药？我不太想吃抗生素。</div>
+          <div class="py">Néng bù néng gěi wǒ kāi yìdiǎn xiàoguǒ bǐjiào wēnhé de yào? Wǒ bú tài xiǎng chī kàngshēngsù.</div>
+          <div class="en">Could you prescribe some milder medicine? I'd rather not take antibiotics.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      HSK5 · 外国人在中国生活系列 · 去医院看病<br>
+      建议课堂时间：45–60 分钟
+    </footer>
+  </div>
+
+  <script>
+    function selectOption(el, exId, isCorrect) {
+      const exercise = document.getElementById(exId);
+      const options = exercise.querySelectorAll('.option');
+      const feedback = document.getElementById('fb' + exId.slice(2));
+
+      // Reset
+      options.forEach(opt => {
+        opt.classList.remove('selected', 'correct', 'wrong');
+      });
+
+      el.classList.add('selected');
+
+      if (isCorrect) {
+        el.classList.add('correct');
+        feedback.textContent = '✓ 正确！';
+        feedback.className = 'feedback show correct';
+      } else {
+        el.classList.add('wrong');
+        feedback.textContent = '✗ 再想想看～';
+        feedback.className = 'feedback show wrong';
+      }
+    }
+  </script>
+</body>
+</html>
