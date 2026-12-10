@@ -1,7 +1,9 @@
 # Skills
 
 <!-- written by the ship skill index generator -->
+- `add-lesson-to-homepage`: Add a Chinese lesson to the lesson library homepage. `.agents/skills/add-lesson-to-homepage/SKILL.md`
 - `add-skill`: Use when the user asks to add or update a skill by name, such as one from MySkills, or to import or install a skill in a project. `.agents/skills/add-skill/SKILL.md`
+- `add-translation-popups`: Add translation popups to Chinese lessons, including new lessons. `.agents/skills/add-translation-popups/SKILL.md`
 - `grill-me`: Interviews the user about plans, issues, and open decisions when they say "grill me". A shared plan alone does not start an interview. `.agents/skills/grill-me/SKILL.md`
 - `icon-box-spacing`: Use when building any box, card, toast, alert, button, chip, list item or badge that holds an icon beside text, or any content placed in a box's corner or near its edge. `.agents/skills/icon-box-spacing/SKILL.md`
 - `propose-changes`: Use when about to create, edit, move or delete project Markdown (.md) files. Shows the changes as diff blocks, waits for the user's approval, then writes only what was approved. Does not commit or push. `.agents/skills/propose-changes/SKILL.md`
